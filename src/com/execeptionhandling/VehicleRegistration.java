@@ -38,27 +38,32 @@ public class VehicleRegistration {
 
 	public static void main(String[] args) {
 		Scanner sc = new Scanner(System.in);
+		System.out.println("Enter a License Number:");
+		String licenseNumber = sc.next();
+		System.out.println("enter your age:");
+		int age = sc.nextInt();
+		System.out.println("Are You Qualified Test?(True/False):");
+		boolean isDriveTestQualified = sc.nextBoolean();
+		System.out.println("Enter your Amount Balance:");
+		double amount = sc.nextDouble();
 		try {
-			System.out.println("Enter a License Number:");
-			String licenseNumber = sc.next();
+
 			if (licenseNumber.length() != 8) {
 				throw new InvalidLicenseNumberException("Enter a valid License Number");
 			}
-			System.out.println("enter your age:");
-			int age = sc.nextInt();
+
 			if (age < 18) {
 				throw new InvalidAgeRegistrationException("your Age must be above 18 years...");
 			}
-			System.out.println("Are You Qualified Test?(True/False):");
-			boolean isDriveTestQualified = sc.nextBoolean();
+
 			if (!isDriveTestQualified) {
 				throw new DrivingTestNotQualifiedException("Your Driving Test Not Qualified");
 			}
-			System.out.println("Enter your Amount Balance:");
-			double amount = sc.nextDouble();
+
 			if (amount < 1500) {
 				throw new InSuffiecientException("InSuffient Amount Balance");
 			}
+
 		} catch (InvalidLicenseNumberException | InvalidAgeRegistrationException | DrivingTestNotQualifiedException
 				| InSuffiecientException e) {
 			e.printStackTrace();
