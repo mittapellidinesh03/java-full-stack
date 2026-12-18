@@ -30,14 +30,14 @@ class Vehicle {
 		return rentPerDay;
 	}
 
-	public void CalculateRent() {
+	 void CalculateRent() {
 		System.out.println("Calculate Rent");
 	}
 }
 
 class Car extends Vehicle {
 	@Override
-	public void CalculateRent() {
+       public  void CalculateRent() {
 		Vehicle v = new Vehicle();
 		int days = 2;
 		
