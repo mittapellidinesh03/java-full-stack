@@ -21,8 +21,8 @@ class Cars extends RentVehicles {
 	}
 
 	public void rentalCharges() {
-		double RentCarges = (dailyRentCost * 5) + 500;
-		System.out.println("RentalCharges" + RentCarges);
+		double RentCarges = (dailyRentCost * 5) + 1000;
+		System.out.println("Car RentalCharges:" + RentCarges);
 	}
 }
 class Bikes extends RentVehicles {
@@ -32,7 +32,7 @@ class Bikes extends RentVehicles {
 
 	public void rentalCharges() {
 		double RentCarges = (dailyRentCost * 5) + 500;
-		System.out.println("RentalCharges" + RentCarges);
+		System.out.println("Bike RentalCharges:" + RentCarges);
 	}
 }
 public class VehicleRental{
@@ -40,6 +40,6 @@ public class VehicleRental{
 		RentVehicles rv=new Cars(100,"maruthi suzuki",2000);
 		rv.rentalCharges(); 
 		RentVehicles rv1=new Bikes(200,"royalEnfield",1000);
-		rv.rentalCharges(); 
+		rv1.rentalCharges(); 
 	}
 }
