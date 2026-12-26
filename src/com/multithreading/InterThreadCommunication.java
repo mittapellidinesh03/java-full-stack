@@ -9,7 +9,7 @@ class Resource {
 			wait();
 		}
 		this.i = i;
-		System.out.println("PUT: " + i);
+		System.out.println("PUT:" + i);
 		status = true;
 		notify();
 	}
@@ -18,7 +18,7 @@ class Resource {
 		while (!status) {
 			wait();
 		}
-		System.out.println("GET: " + i);
+		System.out.println("GET:" + i);
 		status = false;
 		notify();
 	}
@@ -31,16 +31,18 @@ class Producer implements Runnable {
 		this.r = r;
 		Thread t = new Thread(this, "Producer");
 		t.start();
+
 	}
 
+	int i = 0;
 	@Override
 	public void run() {
-		int i = 0;
 		while (true) {
 			try {
 				r.put(i++);
 				Thread.sleep(1000);
 			} catch (InterruptedException e) {
+				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
 		}
@@ -48,7 +50,7 @@ class Producer implements Runnable {
 }
 
 class Consumer implements Runnable {
-	Resource r; 
+	Resource r;
 
 	Consumer(Resource r) {
 		this.r = r;
@@ -59,6 +61,7 @@ class Consumer implements Runnable {
 	@Override
 	public void run() {
 		while (true) {
+
 			try {
 				r.get();
 				Thread.sleep(1000);
@@ -68,6 +71,7 @@ class Consumer implements Runnable {
 		}
 	}
 }
+
 public class InterThreadCommunication {
 
 	public static void main(String[] args) {

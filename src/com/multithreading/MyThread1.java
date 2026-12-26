@@ -21,7 +21,7 @@ public class MyThread1 extends Thread {
 		System.out.println("main method started");
 		MyThread1 mt1 = new MyThread1("Prashanth",100.0);
 		MyThread1 mt2 = new MyThread1("Tharun",90.0);
-		MyThread1 mt3 = new MyThread1("SANJAY",90.0);
+		MyThread1 mt3 = new MyThread1("SANJAY",85.0);
 		mt1.start();
 		mt2.start();
 		mt3.start();
@@ -29,5 +29,6 @@ public class MyThread1 extends Thread {
 
 		System.out.println("main method Ended");
 	}
+	
 
 }
