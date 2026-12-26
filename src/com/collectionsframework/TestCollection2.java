@@ -22,7 +22,7 @@ public class TestCollection2 {
 		c3.add('a');// 31*96+97=3073
 		System.out.println(c3.hashCode());
 		Collection<String> c4 = new LinkedList<>();
-		c4.add("cat");// 31*31*67+31*65+116=98293  
+		c4.add("cat");// 31*31*67+31*65+116=98293
 		System.out.println(c4.hashCode());
 		Collection<String> names = new LinkedList<>();
 //		names.add("springboot");
@@ -34,8 +34,8 @@ public class TestCollection2 {
 			names.add("boostrap");
 			names.add("DSA");
 		}
-		Iterator<String> itr=names.iterator();
-		while(itr.hasNext()) {
+		Iterator<String> itr = names.iterator();
+		while (itr.hasNext()) {
 			System.out.println(itr.next());
 		}
 		System.out.println("---------========---------========--------");
