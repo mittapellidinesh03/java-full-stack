@@ -7,6 +7,6 @@ public interface BookInterface {
        public String getBookById(int bookId);
        public void getAllBooks();
        public String updateBookById(Book v, int bookId);
-       public String deleteBookById(int bookId);	
+       public String deleteBookById(int bookId);
 	
 }
